@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0f14">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<title>RunCoach</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>RunCoach</h1><button id="stop" class="small hidden">■ STOPP</button></header>
+<main>
+  <section id="menu" class="view">
+    <button data-go="school">🎓 Schul-Trainer</button>
+    <button data-go="chess">♞ Blindschach-Studio</button>
+    <button data-go="hunt">🏃 Manhunt</button>
+    <button data-go="rpg">⚔ RPG-Held</button>
+    <button class="alt" data-go="mods">🧩 Mod-Menü &amp; Mod-Maker</button>
+    <button class="alt" data-go="acct">👤 Profil &amp; Speichern</button>
+    <p class="note">Kopfhörer auf, Handy in die Tasche: Gestartet wird per Tippen, danach läuft alles per Sprache.</p>
+  </section>
+
+  <section id="school" class="view hidden">
+    <div class="row">
+      <label>Klasse<select id="s-grade"></select></label>
+      <label>Fragen<select id="s-n"></select></label>
+    </div>
+    <label>Fach<select id="s-subj"></select></label>
+    <label>Thema<select id="s-topic"></select></label>
+    <button id="s-go">▶ Training starten</button>
+    <button class="alt" data-go="menu">← Zurück</button>
+  </section>
+
+  <section id="chess" class="view hidden">
+    <label>KI-Stärke (freie Partie)<select id="c-lvl"></select></label>
+    <button id="c-open">📖 Eröffnungs-Trainer</button>
+    <button id="c-puz">🧩 Taktik-Aufgaben</button>
+    <button id="c-free">♟ Freie Partie gegen KI</button>
+    <button class="alt" data-go="menu">← Zurück</button>
+  </section>
+
+  <section id="hunt" class="view hidden">
+    <label>Voreinstellung<select id="h-pre"></select></label>
+    <label>Modus
+      <select id="h-mode"><option value="hunt">Manhunt – vor Huntern fliehen</option><option value="rpg">RPG – Abenteuer (Level, Loot, Quests)</option></select></label>
+    <div class="row">
+      <label>Dauer (Minuten)<input id="h-dur" type="number" inputmode="numeric" min="1" max="240" value="30"></label>
+      <label>Anzahl Hunter/Bots<input id="h-n" type="number" inputmode="numeric" min="1" max="10" value="3"></label>
+    </div>
+    <div class="row">
+      <label>Tempo (km/h)<input id="h-v" type="number" inputmode="decimal" min="1" max="40" step="0.5" value="9"></label>
+      <label>Start-Abstand (m)<input id="h-d" type="number" inputmode="numeric" min="50" max="2000" step="10" value="300"></label>
+    </div>
+    <div class="row">
+      <label>Fang-Radius (m)<input id="h-c" type="number" inputmode="numeric" min="3" max="100" value="15"></label>
+      <label>Ansage alle (Sek.)<input id="h-iv" type="number" inputmode="numeric" min="10" max="300" value="30"></label>
+    </div>
+    <label>Bewegung der Hunter
+      <select id="h-w"><option value="air">Luftlinie – durch Wände</option><option value="roads">Nur auf Wegen &amp; Straßen (lädt einmalig Kartendaten)</option></select></label>
+    <button id="h-go">▶ Starten</button>
+    <button class="alt" data-go="menu">← Zurück</button>
+  </section>
+
+  <section id="rpg" class="view hidden">
+    <div id="rpg-body"></div>
+    <button class="alt" data-go="menu">← Zurück</button>
+  </section>
+
+  <section id="mods" class="view hidden">
+    <button id="ed-new">🧱 Neuer Block-Mod (Scratch-Editor)</button>
+    <div id="mod-list"></div>
+    <h3>Mod-Maker</h3>
+    <label>Name des Mods<input id="mk-name" maxlength="40" placeholder="z. B. Mein Goblin-Mod"></label>
+    <label>Typ<select id="mk-type"><option value="quiz">quiz – eigene Schulfragen</option><option value="enemy">enemy – neuer Gegner</option><option value="item">item – Waffe/Rüstung/Trank</option><option value="quest">quest – neue Quest</option><option value="preset">preset – eigener Modus (Einstellungen)</option><option value="rules">rules – Extras (XP/Gold/Schaden)</option></select></label>
+    <label>Daten (JSON) – oder einen geteilten Mod-Code einfügen<textarea id="mk-data" rows="9" spellcheck="false"></textarea></label>
+    <button id="mk-save">💾 Mod speichern</button>
+    <p class="note" id="mk-msg">Mods enthalten nur Daten, keinen Programmcode.</p>
+    <button class="alt" data-go="menu">← Zurück</button>
+  </section>
+
+  <section id="ed" class="view hidden">
+    <label>Name<input id="ed-name" maxlength="40"></label>
+    <label>Art<select id="ed-type"><option value="mode">Eigener Spielmodus (erscheint unter Manhunt → Modus)</option><option value="script">Extra (läuft in jedem RPG-Abenteuer)</option></select></label>
+    <div id="ed-set" class="view"></div>
+    <h3>Block-Kasten</h3>
+    <div id="ed-pal"></div>
+    <h3>Deine Skripte</h3>
+    <div id="ed-sc"></div>
+    <button id="ed-save">💾 Speichern</button>
+    <p class="note" id="ed-msg"></p>
+    <button class="alt" data-go="mods">← Zurück zu den Mods</button>
+  </section>
+
+  <section id="acct" class="view hidden">
+    <p class="note" id="a-now"></p>
+    <label>E-Mail<input id="a-mail" type="email" inputmode="email" autocomplete="email" placeholder="name@beispiel.de"></label>
+    <button id="a-go">Anmelden / Profil laden</button>
+    <button class="alt" id="a-out">Abmelden (Gast)</button>
+    <p class="note">Die E-Mail benennt nur den Speicherplatz auf diesem Gerät – kein Passwort, keine Überprüfung, keine Synchronisation.</p>
+    <label>Speicherstand (zum Sichern oder Übertragen)<textarea id="a-box" rows="6" spellcheck="false"></textarea></label>
+    <div class="row"><button class="alt" id="a-exp">Exportieren</button><button class="alt" id="a-imp">Importieren</button></div>
+    <p class="note" id="a-msg"></p>
+    <button class="alt" data-go="menu">← Zurück</button>
+  </section>
+
+  <section id="live" class="view hidden">
+    <div id="status">…</div>
+    <div id="mic">🔇 Pause</div>
+    <div id="loc"></div>
+    <button id="bt" class="alt hidden">🙈 Blind spielen</button>
+    <div id="board" class="hidden"></div>
+    <canvas id="radar" width="360" height="360" class="hidden"></canvas>
+    <div id="hint"></div>
+    <div id="log"></div>
+  </section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js" crossorigin="anonymous"></script>
+<script src="app.js"></script>
+</body>
+</html>
